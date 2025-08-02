@@ -13,7 +13,8 @@ import NotFound from "@/pages/not-found";
 const theme = createTheme({
   palette: {
     primary: {
-      main: '#1976d2', // Blue
+      main: '#8b5cf6', // Purple
+      dark: '#7c3aed',
     },
     secondary: {
       main: '#dc004e', // Pink/Red for badges
@@ -22,7 +23,7 @@ const theme = createTheme({
       main: '#4caf50', // Green for checkout button
     },
     background: {
-      default: '#f5f5f5',
+      default: '#fafafa',
       paper: '#ffffff',
     },
     text: {
