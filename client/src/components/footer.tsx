@@ -28,7 +28,7 @@ export function Footer() {
             {/* Company Info */}
             <Grid size={{ xs: 12, sm: 6, md: 3 }}>
               <Typography variant="h6" gutterBottom sx={{ fontWeight: 600 }}>
-                Modern Store
+                VJY Store
               </Typography>
               <Typography variant="body2" sx={{ mb: 2, color: 'rgba(255,255,255,0.8)' }}>
                 Discover amazing products from our curated collection. 
@@ -152,7 +152,7 @@ export function Footer() {
         
         <Box sx={{ py: 3, textAlign: 'center' }}>
           <Typography variant="body2" sx={{ color: 'rgba(255,255,255,0.8)' }}>
-            © {currentYear} Modern Store. All rights reserved. | 
+            © {currentYear} VJY Store. All rights reserved. | 
             Secure payments powered by trusted gateways
           </Typography>
         </Box>

@@ -25,7 +25,7 @@ export function AppBarComponent() {
           <Box sx={{ display: 'flex', alignItems: 'center', flexGrow: 1 }}>
             <Storefront sx={{ mr: 1, color: 'primary.main' }} />
             <Typography variant="h6" component="h1" sx={{ color: 'primary.main', fontWeight: 600 }}>
-              Modern Store
+              VJY Store
             </Typography>
           </Box>
           <IconButton

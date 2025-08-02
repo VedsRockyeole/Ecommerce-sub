@@ -69,7 +69,7 @@ export function PriceFilter({ onPriceChange, minPrice, maxPrice }: PriceFilterPr
           onChange={handleSliderChange}
           onChangeCommitted={handleSliderCommitted}
           valueLabelDisplay="auto"
-          valueLabelFormat={(value) => `$${value}`}
+          valueLabelFormat={(value) => `₹${(value * 83).toFixed(0)}`}
           min={minPrice}
           max={maxPrice}
           step={1}
@@ -90,24 +90,24 @@ export function PriceFilter({ onPriceChange, minPrice, maxPrice }: PriceFilterPr
 
       <Box sx={{ display: 'flex', gap: 2, mb: 2 }}>
         <TextField
-          label="Min Price"
+          label="Min Price (₹)"
           type="number"
           size="small"
-          value={tempRange[0]}
-          onChange={handleMinInputChange}
+          value={(tempRange[0] * 83).toFixed(0)}
+          onChange={(e) => handleMinInputChange({ target: { value: (parseFloat(e.target.value) / 83).toString() } } as any)}
           InputProps={{
-            startAdornment: '$',
+            startAdornment: '₹',
           }}
           sx={{ flex: 1 }}
         />
         <TextField
-          label="Max Price"
+          label="Max Price (₹)"
           type="number"
           size="small"
-          value={tempRange[1]}
-          onChange={handleMaxInputChange}
+          value={(tempRange[1] * 83).toFixed(0)}
+          onChange={(e) => handleMaxInputChange({ target: { value: (parseFloat(e.target.value) / 83).toString() } } as any)}
           InputProps={{
-            startAdornment: '$',
+            startAdornment: '₹',
           }}
           sx={{ flex: 1 }}
         />

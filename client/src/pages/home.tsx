@@ -254,7 +254,7 @@ export default function Home() {
               {selectedRating > 0 && ` rated ${selectedRating}+ stars`}
               {searchTerm && ` matching "${searchTerm}"`}
               {(priceRange[0] > minPrice || priceRange[1] < maxPrice) && 
-                ` in price range $${priceRange[0]} - $${priceRange[1]}`}
+                ` in price range ₹${(priceRange[0] * 83).toFixed(0)} - ₹${(priceRange[1] * 83).toFixed(0)}`}
             </Typography>
           </Box>
         )}

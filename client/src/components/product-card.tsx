@@ -90,7 +90,7 @@ export function ProductCard({ product, onViewDetails }: ProductCardProps) {
           color="primary" 
           sx={{ fontWeight: 500, mt: 'auto' }}
         >
-          ${product.price.toFixed(2)}
+          ₹{(product.price * 83).toFixed(2)}
         </Typography>
       </CardContent>
       <CardActions sx={{ justifyContent: 'space-between', p: 2 }}>

@@ -109,7 +109,7 @@ export function CartDrawer() {
                     }
                     secondary={
                       <Typography variant="h6" color="primary" sx={{ fontWeight: 500 }}>
-                        ${item.price.toFixed(2)}
+                        ₹{(item.price * 83).toFixed(2)}
                       </Typography>
                     }
                   />
@@ -162,7 +162,7 @@ export function CartDrawer() {
       {items.length > 0 && (
         <Box sx={{ p: 2, borderTop: 1, borderColor: 'divider' }}>
           <Typography variant="h6" align="center" sx={{ mb: 2 }}>
-            Total: ${totalPrice.toFixed(2)}
+            Total: ₹{(totalPrice * 83).toFixed(2)}
           </Typography>
           <Button
             variant="contained"

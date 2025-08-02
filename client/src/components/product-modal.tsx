@@ -88,7 +88,7 @@ export function ProductModal({ product, open, onClose }: ProductModalProps) {
           color="primary" 
           sx={{ fontWeight: 500, mb: 2 }}
         >
-          ${product.price.toFixed(2)}
+          ₹{(product.price * 83).toFixed(2)}
         </Typography>
         <Typography 
           variant="body1" 
