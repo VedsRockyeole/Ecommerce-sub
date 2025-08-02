@@ -76,14 +76,14 @@ export default function Home() {
               variant="contained"
               size="large"
               sx={{
-                bgcolor: 'white',
-                color: 'primary.main',
+                bgcolor: 'black',
+                color: 'white',
                 px: 4,
                 py: 1.5,
                 fontSize: '1.1rem',
                 textTransform: 'none',
                 '&:hover': {
-                  bgcolor: 'rgba(255,255,255,0.9)',
+                  bgcolor: 'rgba(0,0,0,0.8)',
                 }
               }}
               onClick={() => {
