@@ -7,12 +7,12 @@ import {
   CircularProgress,
   Alert,
   Toolbar,
-  TextField,
-  InputAdornment,
   Chip,
-  Button
+  Button,
+  TextField,
+  InputAdornment
 } from '@mui/material';
-import { Search, FilterList, Star } from '@mui/icons-material';
+import { FilterList, Star, Search } from '@mui/icons-material';
 import { AppBarComponent } from '@/components/app-bar';
 import { ProductCard } from '@/components/product-card';
 import { CartDrawer } from '@/components/cart-drawer';
@@ -20,6 +20,7 @@ import { ProductModal } from '@/components/product-modal';
 import { PriceFilter } from '@/components/price-filter';
 import { PaymentSection } from '@/components/payment-section';
 import { Footer } from '@/components/footer';
+import { SearchAutocomplete } from '@/components/search-autocomplete';
 import { useProducts } from '@/hooks/use-products';
 import type { Product } from '@shared/schema';
 
@@ -52,6 +53,10 @@ export default function Home() {
 
   const handleCloseModal = () => {
     setSelectedProduct(null);
+  };
+
+  const handleProductSelect = (product: Product) => {
+    setSelectedProduct(product);
   };
 
   const handleCategoryChange = (category: string) => {
@@ -126,26 +131,15 @@ export default function Home() {
       <Box className="search-section">
         <Container maxWidth="lg">
           <Box sx={{ display: 'flex', flexDirection: 'column', gap: 3 }}>
-            {/* Search Bar */}
-            <TextField
-              fullWidth
-              placeholder="Search products..."
-              value={searchTerm}
-              onChange={(e) => setSearchTerm(e.target.value)}
-              InputProps={{
-                startAdornment: (
-                  <InputAdornment position="start">
-                    <Search sx={{ color: 'text.secondary' }} />
-                  </InputAdornment>
-                ),
-              }}
-              sx={{
-                '& .MuiOutlinedInput-root': {
-                  borderRadius: 2,
-                  bgcolor: 'background.paper',
-                }
-              }}
-            />
+            {/* Enhanced Search Bar with Autocomplete */}
+            {products && (
+              <SearchAutocomplete
+                products={products}
+                searchTerm={searchTerm}
+                onSearchChange={setSearchTerm}
+                onProductSelect={handleProductSelect}
+              />
+            )}
 
             {/* Category Filters */}
             <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 1, alignItems: 'center', mb: 2 }}>
